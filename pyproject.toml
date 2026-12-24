@@ -4,7 +4,17 @@ readme = "README.md"
 requires-python = ">=3.12,<4.0"
 dependencies = [
     "ruff (>=0.15.4,<0.16.0)",
-    "pre-commit (>=4.5.1,<5.0.0)"
+    "pre-commit (>=4.5.1,<5.0.0)",
+    "pytest-playwright (>=0.10.0,<0.11.0)",
+    "allure-pytest (>=2.16.2,<3.0.0)",
+    "mimesis (>=23.0.0,<24.0.0)",
+    "python-slugify (>=9.2.1,<10.0.0)",
+    "pytest-xdist (>=3.9.0,<4.0.0)",
+    "curlify2 (>=2.0.0,<3.0.0)",
+    "structlog (>=26.1.0,<27.0.0)",
+    "mypy (>=2.5.0,<3.0.0)",
+    "httpx (>=0.29.0,<0.30.0)",
+    "pydantic (>=2.14.4,<3.0.0)"
 ]
 
 
@@ -14,3 +24,15 @@ build-backend = "poetry.core.masonry.api"
 
 [tool.poetry]
 package-mode = false
+
+[tool.mypy]
+python_version = "3.12"
+
+[[tool.mypy.overrides]]
+module = ["curlify2.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "--alluredir=allure-results --clean-alluredir --video=on --screenshot=on"
