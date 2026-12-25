@@ -28,7 +28,7 @@ jobs:
     env:
       BASE_URL: https://book-club-advanced.qa.guru
       API_BASE_URL: https://book-club-advanced.qa.guru
-      AUTHENTIK_URL: https://book-club-advanced.qa.guru/auth-api
+      AUTHENTIK_URL: https://auth.book-club-advanced.qa.guru
       AUTHENTIK_TOKEN: ${{ secrets.AUTHENTIK_TOKEN }}
     steps:
       - uses: actions/checkout@v6

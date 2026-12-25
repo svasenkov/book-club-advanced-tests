@@ -4,6 +4,7 @@ from urllib.parse import quote, urljoin, urlsplit
 
 import allure
 import pytest
+from playwright.sync_api import expect
 from mimesis import Field
 from mimesis.locales import Locale
 from mimesis.random import Random
@@ -31,6 +32,12 @@ BASE_URL = os.getenv("BASE_URL", "http://localhost")
 API_BASE_URL = os.getenv("API_BASE_URL", "http://localhost:8000")
 AUTHENTIK_URL = os.getenv("AUTHENTIK_URL", "http://localhost:9000")
 AUTHENTIK_TOKEN = os.getenv("AUTHENTIK_TOKEN", "book-club-dev-token")
+
+# Ceilings for element/navigation waits. They never slow down a passing run,
+# but a remote stand behind a lossy link needs more than the 5s defaults.
+EXPECT_TIMEOUT_MS = float(os.getenv("EXPECT_TIMEOUT_MS", "30000"))
+ACTION_TIMEOUT_MS = float(os.getenv("ACTION_TIMEOUT_MS", "30000"))
+NAVIGATION_TIMEOUT_MS = float(os.getenv("NAVIGATION_TIMEOUT_MS", "60000"))
 
 REGISTRATION_FLOW_SLUG = "book-club-registration"
 ACCESS_TOKEN_COOKIE = "book_club_access_token"
@@ -76,6 +83,13 @@ def book_factory(delete_club):
         )
 
     return make_book
+
+
+@pytest.fixture(autouse=True)
+def configure_page_timeouts(page) -> None:
+    page.set_default_timeout(ACTION_TIMEOUT_MS)
+    page.set_default_navigation_timeout(NAVIGATION_TIMEOUT_MS)
+    expect.set_options(timeout=EXPECT_TIMEOUT_MS)
 
 
 @pytest.fixture
