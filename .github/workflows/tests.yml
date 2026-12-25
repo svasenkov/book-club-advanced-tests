@@ -9,7 +9,7 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Install poetry
         run: pipx install poetry
       - name: Set up Python
@@ -31,7 +31,7 @@ jobs:
       AUTHENTIK_URL: https://auth.book-club-advanced.qa.guru
       AUTHENTIK_TOKEN: ${{ secrets.AUTHENTIK_TOKEN }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Install poetry
         run: pipx install poetry
       - name: Set up Python
@@ -49,7 +49,7 @@ jobs:
         run: poetry run pytest --alluredir=allure-results
 
       - name: get allure history
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         if: always()
         continue-on-error: true
         with:
