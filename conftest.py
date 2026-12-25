@@ -377,6 +377,11 @@ def _create_test_user() -> tuple[str, str]:
 
 
 def _delete_authentik_user(username: str) -> None:
+    if not AUTHENTIK_TOKEN:
+        # Secrets expand to an empty string when missing (e.g. in CI),
+        # and a user cleanup token is optional - skip instead of sending
+        # an illegal "Bearer " header.
+        return
     configuration = Configuration(
         base_url=AUTHENTIK_URL,
         disable_log=True,
